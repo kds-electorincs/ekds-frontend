@@ -13,6 +13,8 @@ export const ADMIN_PAGES = {
   FINANCE: 'FINANCE',
   BANNERS: 'BANNERS',
   REPORTS: 'REPORTS',
+  SYSTEM_PARAMETERS: 'SYSTEM_PARAMETERS',
+  SYSTEM_ANALYTICS: 'SYSTEM_ANALYTICS',
 };
 
 /**
@@ -67,6 +69,18 @@ export const ADMIN_PAGE_METADATA = {
     badgeColor: 'default',
     endpoints: ['/api/admin/reports/**'],
   },
+  [ADMIN_PAGES.SYSTEM_PARAMETERS]: {
+    label: 'System Parameters (SSM)',
+    description: 'Dynamic on-premise system variables, environment configuration, and parameter store',
+    badgeColor: 'error',
+    endpoints: ['/api/admin/system/parameters/**'],
+  },
+  [ADMIN_PAGES.SYSTEM_ANALYTICS]: {
+    label: 'System Monitoring & Logs',
+    description: 'Grafana-like system health metrics, hardware graphs, and real-time terminal logs',
+    badgeColor: 'info',
+    endpoints: ['/api/admin/system/metrics/**', '/api/admin/system/logs/**'],
+  },
 };
 
 /**
@@ -80,6 +94,9 @@ export const PERMISSIONS = {
 
   // RBAC Admin Management (Restricted to ROLE_SUPER_ADMIN)
   MANAGE_STAFF: 'SUPER_ADMIN',
+
+  // System Administration Gate (Restricted to ROLE_SUPER_ADMIN or ROLE_SYSTEM_ADMIN)
+  SYSTEM_ADMIN: 'SYSTEM_ADMIN',
 
   // Page-Level RBAC Gated Features
   MANAGE_CATEGORIES: ADMIN_PAGES.CATEGORIES,
@@ -102,6 +119,10 @@ export const PERMISSIONS = {
   VIEW_ANALYTICS: ADMIN_PAGES.REPORTS,
   MANAGE_SUPPORT: ADMIN_PAGES.SUPPORT,
   MANAGE_BANNERS: ADMIN_PAGES.BANNERS,
+
+  // On-prem System Admin Features
+  MANAGE_SYSTEM_PARAMETERS: ADMIN_PAGES.SYSTEM_PARAMETERS,
+  VIEW_SYSTEM_ANALYTICS: ADMIN_PAGES.SYSTEM_ANALYTICS,
 };
 
 /**

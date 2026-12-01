@@ -51,6 +51,8 @@ import DashboardPrivacy from './pages/admin/DashboardPrivacy';
 import StaffManagement from './pages/admin/StaffManagement';
 import ActivityLogs from './pages/admin/ActivityLogs';
 import DashboardDiscrepancies from './pages/admin/DashboardDiscrepancies';
+import SystemParameters from './pages/admin/SystemParameters';
+import SystemAnalytics from './pages/admin/SystemAnalytics';
 
 // Security and Auth
 import { useAuth } from './context/AuthContext';
@@ -65,7 +67,7 @@ const ProtectedAdminRoute = ({ children }) => {
     return <Navigate to="/login" replace />;
   }
   
-  const isAdmin = user.isSuperAdmin || user.isAdmin || user.role === 'ADMIN' || user.role === 'SUPER_ADMIN' || Object.values(ROLES).includes(user.role);
+  const isAdmin = user.isSuperAdmin || user.isSystemAdmin || user.isAdmin || user.role === 'ADMIN' || user.role === 'SUPER_ADMIN' || user.role === 'SYSTEM_ADMIN' || Object.values(ROLES).includes(user.role);
   
   if (!isAdmin) {
     return <Navigate to="/" replace />;
@@ -234,6 +236,18 @@ function App() {
           <Route path="analytics" element={
             <PermissionRoute permission={PERMISSIONS.VIEW_ANALYTICS}>
               <DashboardAnalytics />
+            </PermissionRoute>
+          } />
+
+          <Route path="system-parameters" element={
+            <PermissionRoute permission={PERMISSIONS.MANAGE_SYSTEM_PARAMETERS}>
+              <SystemParameters />
+            </PermissionRoute>
+          } />
+
+          <Route path="system-analytics" element={
+            <PermissionRoute permission={PERMISSIONS.VIEW_SYSTEM_ANALYTICS}>
+              <SystemAnalytics />
             </PermissionRoute>
           } />
         </Route>

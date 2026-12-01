@@ -34,18 +34,34 @@ export const AuthProvider = ({ children }) => {
                          userData.superAdmin === true ||
                          userData.role === ROLES.SUPER_ADMIN;
 
+    const isSystemAdmin = rolesArray.includes('ROLE_SYSTEM_ADMIN') ||
+                          rolesArray.includes('SYSTEM_ADMIN') ||
+                          userData.systemAdmin === true ||
+                          userData.isSystemAdmin === true ||
+                          userData.role === ROLES.SYSTEM_ADMIN;
+
     const isAdmin = isSuperAdmin || 
+                    isSystemAdmin ||
                     rolesArray.includes('ROLE_ADMIN') || 
                     rolesArray.includes('ADMIN') || 
                     userData.role === ROLES.ADMIN;
 
     userData.isSuperAdmin = isSuperAdmin;
+    userData.isSystemAdmin = isSystemAdmin;
     userData.isAdmin = isAdmin;
 
     if (isSuperAdmin) {
       userData.role = ROLES.SUPER_ADMIN;
       // Super Admin implicitly holds EVERY backend AdminPage
       userData.grantedPages = Object.values(ADMIN_PAGES);
+    } else if (isSystemAdmin) {
+      userData.role = ROLES.SYSTEM_ADMIN;
+      // System admin has access to system parameters and system analytics plus any explicitly granted pages
+      const defaultSystemPages = [ADMIN_PAGES.SYSTEM_PARAMETERS, ADMIN_PAGES.SYSTEM_ANALYTICS];
+      const userPages = Array.isArray(userData.grantedPages)
+        ? userData.grantedPages
+        : (Array.isArray(userData.pages) ? userData.pages : []);
+      userData.grantedPages = Array.from(new Set([...defaultSystemPages, ...userPages]));
     } else if (isAdmin) {
       userData.role = ROLES.ADMIN;
       userData.grantedPages = Array.isArray(userData.grantedPages)
@@ -195,9 +211,30 @@ export const AuthProvider = ({ children }) => {
     // Super Admin has access to EVERY action, endpoint, and admin page
     if (user.isSuperAdmin) return true;
 
+    // System Admin role has direct access to System Parameters and System Monitoring
+    if (user.isSystemAdmin) {
+      if (
+        permission === 'SYSTEM_ADMIN' ||
+        permission === PERMISSIONS.SYSTEM_ADMIN ||
+        permission === PERMISSIONS.MANAGE_SYSTEM_PARAMETERS ||
+        permission === PERMISSIONS.VIEW_SYSTEM_ANALYTICS ||
+        permission === ADMIN_PAGES.SYSTEM_PARAMETERS ||
+        permission === ADMIN_PAGES.SYSTEM_ANALYTICS ||
+        permission === 'VIEW_DASHBOARD' ||
+        permission === PERMISSIONS.VIEW_DASHBOARD
+      ) {
+        return true;
+      }
+    }
+
     // Super admin-only gates (like /api/admin/admin-management/**)
     if (permission === 'SUPER_ADMIN' || permission === PERMISSIONS.MANAGE_STAFF) {
       return Boolean(user.isSuperAdmin);
+    }
+
+    // System admin-only gate
+    if (permission === 'SYSTEM_ADMIN' || permission === PERMISSIONS.SYSTEM_ADMIN) {
+      return Boolean(user.isSuperAdmin || user.isSystemAdmin);
     }
 
     // Dashboard root home view is accessible to any admin
@@ -327,6 +364,7 @@ export const AuthProvider = ({ children }) => {
       setAdminGrantedPages,
       accessToken,
       isSuperAdmin: Boolean(user?.isSuperAdmin),
+      isSystemAdmin: Boolean(user?.isSystemAdmin),
       isAdmin: Boolean(user?.isAdmin),
     }}>
       {!loading && children}

@@ -315,3 +315,32 @@ export const adminPrivacyService = {
 
   getRetentionStatus: async () => await axiosInstance.get('/admin/privacy/retention'),
 };
+
+// ==========================================
+// On-Premise System Parameters Services (SSM Replacement)
+// Endpoint contract for Backend Developer: /api/admin/system/parameters/**
+// ==========================================
+export const systemConfigService = {
+  getParameters: async (params) => await axiosInstance.get('/admin/system/parameters', { params }),
+  getParameter: async (key) => await axiosInstance.get(`/admin/system/parameters/${encodeURIComponent(key)}`),
+  createParameter: async (data) => await axiosInstance.post('/admin/system/parameters', data),
+  updateParameter: async (key, data) => await axiosInstance.put(`/admin/system/parameters/${encodeURIComponent(key)}`, data),
+  deleteParameter: async (key) => await axiosInstance.delete(`/admin/system/parameters/${encodeURIComponent(key)}`),
+  applyParameters: async () => await axiosInstance.post('/admin/system/parameters/apply'),
+  exportParameters: async (format = 'json') => await axiosInstance.get('/admin/system/parameters/export', { params: { format } }),
+  importParameters: async (data) => await axiosInstance.post('/admin/system/parameters/import', data),
+  getParameterHistory: async (key) => await axiosInstance.get(`/admin/system/parameters/${encodeURIComponent(key)}/history`),
+};
+
+// ==========================================
+// On-Premise System Monitoring & Grafana Dashboard Services
+// Endpoint contract for Backend Developer: /api/admin/system/metrics/** & /api/admin/system/logs/**
+// ==========================================
+export const systemMonitoringService = {
+  getMetrics: async (params) => await axiosInstance.get('/admin/system/metrics', { params }),
+  getHealth: async () => await axiosInstance.get('/admin/system/health'),
+  getHistoricalMetrics: async (range = '1h') => await axiosInstance.get('/admin/system/metrics/history', { params: { range } }),
+  getLogs: async (params) => await axiosInstance.get('/admin/system/logs', { params }),
+  clearLogs: async () => await axiosInstance.delete('/admin/system/logs'),
+  exportLogs: async (params) => await axiosInstance.get('/admin/system/logs/export', { params, responseType: 'blob' }),
+};

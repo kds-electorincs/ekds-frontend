@@ -7,6 +7,7 @@
  */
 export const ROLES = {
   SUPER_ADMIN: 'SUPER_ADMIN',
+  SYSTEM_ADMIN: 'SYSTEM_ADMIN',
   ADMIN: 'ADMIN',
   USER: 'USER',
   CUSTOMER: 'CUSTOMER',

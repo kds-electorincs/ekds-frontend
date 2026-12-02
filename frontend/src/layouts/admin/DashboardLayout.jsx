@@ -16,6 +16,8 @@ import {
   Build as BuildIcon,
   Warning as WarningIcon,
   LocalShipping as LocalShippingIcon,
+  Tune as TuneIcon,
+  Speed as SpeedIcon,
 } from '@mui/icons-material';
 import { Link as RouterLink, Outlet, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -54,6 +56,8 @@ const DashboardLayout = () => {
     { text: 'Discrepancies', icon: <WarningIcon />, path: '/admin/discrepancies', permission: PERMISSIONS.MANAGE_DISCREPANCIES },
     { text: 'Privacy & DPDP', icon: <SecurityIcon />, path: '/admin/privacy', permission: PERMISSIONS.VIEW_USERS },
     { text: 'Storage Maintenance', icon: <BuildIcon />, path: '/admin/maintenance', permission: PERMISSIONS.MANAGE_MAINTENANCE },
+    { text: 'System Parameters', icon: <TuneIcon />, path: '/admin/system-parameters', permission: PERMISSIONS.MANAGE_SYSTEM_PARAMETERS },
+    { text: 'System Analytics', icon: <SpeedIcon />, path: '/admin/system-analytics', permission: PERMISSIONS.VIEW_SYSTEM_ANALYTICS },
     { text: 'Staff & RBAC', icon: <SecurityIcon />, path: '/admin/staff', permission: PERMISSIONS.MANAGE_STAFF },
   ];
 
@@ -110,12 +114,12 @@ const DashboardLayout = () => {
               fontWeight: 800,
               padding: '2px 8px',
               borderRadius: '999px',
-              backgroundColor: user?.isSuperAdmin ? '#fef3c7' : '#e0f2fe',
-              color: user?.isSuperAdmin ? '#92400e' : '#0369a1',
-              border: `1px solid ${user?.isSuperAdmin ? '#fde68a' : '#bae6fd'}`,
+              backgroundColor: user?.isSuperAdmin ? '#fef3c7' : user?.isSystemAdmin ? '#ede9fe' : '#e0f2fe',
+              color: user?.isSuperAdmin ? '#92400e' : user?.isSystemAdmin ? '#6d28d9' : '#0369a1',
+              border: `1px solid ${user?.isSuperAdmin ? '#fde68a' : user?.isSystemAdmin ? '#ddd6fe' : '#bae6fd'}`,
               letterSpacing: '0.04em'
             }}>
-              {user?.isSuperAdmin ? 'SUPER ADMIN' : 'STAFF ADMIN'}
+              {user?.isSuperAdmin ? 'SUPER ADMIN' : user?.isSystemAdmin ? 'SYSTEM ADMIN' : 'STAFF ADMIN'}
             </span>
           </Box>
           <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

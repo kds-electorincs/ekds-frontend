@@ -22,11 +22,14 @@ import {
 import { Link as RouterLink, Outlet, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { PERMISSIONS } from '../../constants/permissions';
+import ChangePasswordDialog from '../../components/admin/ChangePasswordDialog';
+import LockResetIcon from '@mui/icons-material/LockReset';
 
 const drawerWidth = 260;
 
 const DashboardLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [changePwdOpen, setChangePwdOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const location = useLocation();
@@ -56,8 +59,8 @@ const DashboardLayout = () => {
     { text: 'Discrepancies', icon: <WarningIcon />, path: '/admin/discrepancies', permission: PERMISSIONS.MANAGE_DISCREPANCIES },
     { text: 'Privacy & DPDP', icon: <SecurityIcon />, path: '/admin/privacy', permission: PERMISSIONS.VIEW_USERS },
     { text: 'Storage Maintenance', icon: <BuildIcon />, path: '/admin/maintenance', permission: PERMISSIONS.MANAGE_MAINTENANCE },
-    { text: 'System Parameters', icon: <TuneIcon />, path: '/admin/system-parameters', permission: PERMISSIONS.MANAGE_SYSTEM_PARAMETERS },
-    { text: 'System Analytics', icon: <SpeedIcon />, path: '/admin/system-analytics', permission: PERMISSIONS.VIEW_SYSTEM_ANALYTICS },
+    { text: 'System Variables', icon: <TuneIcon />, path: '/admin/system-parameters', permission: PERMISSIONS.MANAGE_SYSTEM_PARAMETERS },
+    { text: 'System Matrix', icon: <SpeedIcon />, path: '/admin/system-analytics', permission: PERMISSIONS.VIEW_SYSTEM_ANALYTICS },
     { text: 'Staff & RBAC', icon: <SecurityIcon />, path: '/admin/staff', permission: PERMISSIONS.MANAGE_STAFF },
   ];
 
@@ -126,6 +129,12 @@ const DashboardLayout = () => {
             {user?.email || 'admin@kds.local'}
           </Typography>
         </Box>
+        <ListItemButton onClick={() => setChangePwdOpen(true)} sx={{ borderRadius: 2, color: 'primary.main', py: 0.8, mb: 0.5 }}>
+          <ListItemIcon sx={{ color: 'primary.main', minWidth: 36 }}>
+            <LockResetIcon fontSize="small" />
+          </ListItemIcon>
+          <ListItemText primary="Change Password" slotProps={{ primary: { fontWeight: 600, fontSize: '0.85rem' } }} />
+        </ListItemButton>
         <ListItemButton onClick={handleLogout} sx={{ borderRadius: 2, color: 'error.main', py: 0.8 }}>
           <ListItemIcon sx={{ color: 'error.main', minWidth: 36 }}>
             <LogoutIcon fontSize="small" />
@@ -204,6 +213,7 @@ const DashboardLayout = () => {
       >
         <Outlet />
       </Box>
+      <ChangePasswordDialog open={changePwdOpen} onClose={() => setChangePwdOpen(false)} />
     </Box>
   );
 };

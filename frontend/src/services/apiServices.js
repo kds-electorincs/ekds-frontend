@@ -30,6 +30,7 @@ export const authService = {
 export const userService = {
   getProfile: async () => await axiosInstance.get('/users/me'),
   updateProfile: async (userData) => await axiosInstance.put('/users/profile', userData),
+  changePassword: async (data) => await axiosInstance.put('/users/me/password', data),
   // Email Verification (V033)
   requestEmailVerification: async () => await axiosInstance.post('/users/me/email-verification/request'),
   verifyEmail: async (otp) => await axiosInstance.post('/users/me/email-verification/verify', { otp }),
@@ -317,30 +318,53 @@ export const adminPrivacyService = {
 };
 
 // ==========================================
-// On-Premise System Parameters Services (SSM Replacement)
-// Endpoint contract for Backend Developer: /api/admin/system/parameters/**
+// On-Premise System Sudo (Re-Authentication) Services
 // ==========================================
-export const systemConfigService = {
-  getParameters: async (params) => await axiosInstance.get('/admin/system/parameters', { params }),
-  getParameter: async (key) => await axiosInstance.get(`/admin/system/parameters/${encodeURIComponent(key)}`),
-  createParameter: async (data) => await axiosInstance.post('/admin/system/parameters', data),
-  updateParameter: async (key, data) => await axiosInstance.put(`/admin/system/parameters/${encodeURIComponent(key)}`, data),
-  deleteParameter: async (key) => await axiosInstance.delete(`/admin/system/parameters/${encodeURIComponent(key)}`),
-  applyParameters: async () => await axiosInstance.post('/admin/system/parameters/apply'),
-  exportParameters: async (format = 'json') => await axiosInstance.get('/admin/system/parameters/export', { params: { format } }),
-  importParameters: async (data) => await axiosInstance.post('/admin/system/parameters/import', data),
-  getParameterHistory: async (key) => await axiosInstance.get(`/admin/system/parameters/${encodeURIComponent(key)}/history`),
+export const systemSudoService = {
+  challenge: async (password) => await axiosInstance.post('/system/sudo/challenge', { password }),
+  verify: async (challengeId, otp) => await axiosInstance.post('/system/sudo/verify', { challengeId, otp }),
+  status: async (sudoToken) =>
+    await axiosInstance.get('/system/sudo', {
+      headers: sudoToken ? { 'X-Sudo-Token': sudoToken } : {},
+    }),
+  lock: async (sudoToken) =>
+    await axiosInstance.delete('/system/sudo', {
+      headers: { 'X-Sudo-Token': sudoToken },
+    }),
 };
 
 // ==========================================
-// On-Premise System Monitoring & Grafana Dashboard Services
-// Endpoint contract for Backend Developer: /api/admin/system/metrics/** & /api/admin/system/logs/**
+// On-Premise System Variables Services (Requires X-Sudo-Token)
+// ==========================================
+export const systemConfigService = {
+  getProperties: async (sudoToken) =>
+    await axiosInstance.get('/system/properties', {
+      headers: { 'X-Sudo-Token': sudoToken },
+    }),
+  getProperty: async (key, sudoToken) =>
+    await axiosInstance.get(`/system/properties/${encodeURIComponent(key)}`, {
+      headers: { 'X-Sudo-Token': sudoToken },
+    }),
+  updateProperty: async (key, value, sudoToken) =>
+    await axiosInstance.put(
+      `/system/properties/${encodeURIComponent(key)}`,
+      { value },
+      { headers: { 'X-Sudo-Token': sudoToken } }
+    ),
+  getAudit: async ({ key = '', page = 0, size = 50 } = {}, sudoToken) =>
+    await axiosInstance.get('/system/properties/audit', {
+      params: { key, page, size },
+      headers: { 'X-Sudo-Token': sudoToken },
+    }),
+};
+
+// ==========================================
+// On-Premise System Matrix Services (No sudo needed)
 // ==========================================
 export const systemMonitoringService = {
-  getMetrics: async (params) => await axiosInstance.get('/admin/system/metrics', { params }),
-  getHealth: async () => await axiosInstance.get('/admin/system/health'),
-  getHistoricalMetrics: async (range = '1h') => await axiosInstance.get('/admin/system/metrics/history', { params: { range } }),
-  getLogs: async (params) => await axiosInstance.get('/admin/system/logs', { params }),
-  clearLogs: async () => await axiosInstance.delete('/admin/system/logs'),
-  exportLogs: async (params) => await axiosInstance.get('/admin/system/logs/export', { params, responseType: 'blob' }),
+  getMetrics: async () => await axiosInstance.get('/system/metrics'),
+  getMetricsHistory: async (minutes = 60) =>
+    await axiosInstance.get('/system/metrics/history', { params: { minutes } }),
+  getLogs: async (params) => await axiosInstance.get('/system/logs', { params }),
+  getSchedules: async () => await axiosInstance.get('/system/schedules'),
 };

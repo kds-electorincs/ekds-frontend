@@ -208,33 +208,24 @@ export const AuthProvider = ({ children }) => {
   const hasPermission = (permission) => {
     if (!user) return false;
 
-    // Super Admin has access to EVERY action, endpoint, and admin page
-    if (user.isSuperAdmin) return true;
-
-    // System Admin role has direct access to System Parameters and System Monitoring
-    if (user.isSystemAdmin) {
-      if (
-        permission === 'SYSTEM_ADMIN' ||
-        permission === PERMISSIONS.SYSTEM_ADMIN ||
-        permission === PERMISSIONS.MANAGE_SYSTEM_PARAMETERS ||
-        permission === PERMISSIONS.VIEW_SYSTEM_ANALYTICS ||
-        permission === ADMIN_PAGES.SYSTEM_PARAMETERS ||
-        permission === ADMIN_PAGES.SYSTEM_ANALYTICS ||
-        permission === 'VIEW_DASHBOARD' ||
-        permission === PERMISSIONS.VIEW_DASHBOARD
-      ) {
-        return true;
-      }
+    // System Variables & System Matrix are visible ONLY when roles includes ROLE_SYSTEM_ADMIN
+    if (
+      permission === 'SYSTEM_ADMIN' ||
+      permission === PERMISSIONS.SYSTEM_ADMIN ||
+      permission === PERMISSIONS.MANAGE_SYSTEM_PARAMETERS ||
+      permission === PERMISSIONS.VIEW_SYSTEM_ANALYTICS ||
+      permission === ADMIN_PAGES.SYSTEM_PARAMETERS ||
+      permission === ADMIN_PAGES.SYSTEM_ANALYTICS
+    ) {
+      return Boolean(user.isSystemAdmin);
     }
+
+    // System Admin and Super Admin have access to all other admin actions and pages
+    if (user.isSuperAdmin || user.isSystemAdmin) return true;
 
     // Super admin-only gates (like /api/admin/admin-management/**)
     if (permission === 'SUPER_ADMIN' || permission === PERMISSIONS.MANAGE_STAFF) {
       return Boolean(user.isSuperAdmin);
-    }
-
-    // System admin-only gate
-    if (permission === 'SYSTEM_ADMIN' || permission === PERMISSIONS.SYSTEM_ADMIN) {
-      return Boolean(user.isSuperAdmin || user.isSystemAdmin);
     }
 
     // Dashboard root home view is accessible to any admin

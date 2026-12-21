@@ -50,10 +50,15 @@ export function initConsentDefaults() {
     const gtag = ensureGtag();
     if (!gtag) return;
 
-    gtag('consent', 'default', {
-      ...DEFAULT_CONSENT_STATE,
-      wait_for_update: 500,
-    });
+    const alreadyInitialized = Array.isArray(window.dataLayer) &&
+      window.dataLayer.some((entry) => entry && entry[0] === 'consent' && entry[1] === 'default');
+
+    if (!alreadyInitialized) {
+      gtag('consent', 'default', {
+        ...DEFAULT_CONSENT_STATE,
+        wait_for_update: 500,
+      });
+    }
 
     const saved = getStoredConsent();
     if (saved) {

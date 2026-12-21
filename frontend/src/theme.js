@@ -44,20 +44,20 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: '"Inter", "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif',
-    h1: { fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.1 },
-    h2: { fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.15 },
-    h3: { fontWeight: 700, letterSpacing: '-0.015em', lineHeight: 1.2 },
+    fontFamily: 'var(--font-sans)',
+    h1: { fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.15 },
+    h2: { fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.2 },
+    h3: { fontWeight: 700, letterSpacing: '-0.015em', lineHeight: 1.25 },
     h4: { fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.25 },
     h5: { fontWeight: 600, lineHeight: 1.3 },
     h6: { fontWeight: 700, lineHeight: 1.35 },
-    body1: { fontSize: '0.9375rem', lineHeight: 1.6 },
-    body2: { fontSize: '0.8125rem', lineHeight: 1.5 },
+    body1: { fontSize: '1rem', lineHeight: 1.6 },
+    body2: { fontSize: '0.875rem', lineHeight: 1.55 },
     button: { textTransform: 'none', fontWeight: 700, letterSpacing: '0.01em' },
-    caption: { fontSize: '0.75rem', fontWeight: 500, color: '#5F86A6' },
+    caption: { fontSize: '0.75rem', fontWeight: 500, color: '#475569' },
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 10,
   },
   shadows: [
     'none',
@@ -87,28 +87,27 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 10,
-          padding: '8px 20px',
+          minHeight: 44,
+          padding: '8px 18px',
           boxShadow: 'none',
-          transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-          '&:hover': {
-            boxShadow: '0 4px 12px rgba(36, 58, 94, 0.15)',
-            transform: 'translateY(-1px)',
-          },
-          '&:active': {
-            transform: 'translateY(0)',
+          transition: 'background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1)',
+          '&:focus-visible': {
+            outline: '2px solid #243A5E',
+            outlineOffset: 2,
           },
         },
         containedPrimary: {
-          background: 'linear-gradient(135deg, #243A5E 0%, #1E3050 100%)',
+          backgroundColor: '#243A5E',
           '&:hover': {
-            background: 'linear-gradient(135deg, #1E3050 0%, #16243C 100%)',
-            boxShadow: '0 6px 20px rgba(36, 58, 94, 0.3)',
+            backgroundColor: '#16243C',
+            boxShadow: '0 4px 12px rgba(22, 36, 60, 0.2)',
           },
         },
         containedSecondary: {
-          background: 'linear-gradient(135deg, #8FB6D8 0%, #7BA8CE 100%)',
+          backgroundColor: '#8FB6D8',
+          color: '#0F172A',
           '&:hover': {
-            background: 'linear-gradient(135deg, #7BA8CE 0%, #6B9AC4 100%)',
+            backgroundColor: '#7BA8CE',
           },
         },
         outlined: {
@@ -117,9 +116,26 @@ const theme = createTheme({
             borderWidth: '1.5px',
           },
         },
+        sizeSmall: {
+          minHeight: 40,
+          padding: '6px 14px',
+        },
         sizeLarge: {
-          padding: '12px 28px',
-          fontSize: '0.95rem',
+          minHeight: 48,
+          padding: '12px 24px',
+          fontSize: '1rem',
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          minWidth: 44,
+          minHeight: 44,
+          '&:focus-visible': {
+            outline: '2px solid #243A5E',
+            outlineOffset: 2,
+          },
         },
       },
     },
@@ -199,7 +215,7 @@ const theme = createTheme({
         },
         input: {
           padding: '12px 16px',
-          fontSize: '0.875rem',
+          fontSize: '1rem',
         },
       },
     },

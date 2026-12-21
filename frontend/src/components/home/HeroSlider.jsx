@@ -50,9 +50,9 @@ const SLIDES = [
     primaryCtaLink: '/about',
     secondaryCtaText: 'Shop New Arrivals',
     secondaryCtaLink: '/products',
-    bgColor: '#1E1B4B',
-    gradient: 'linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #0F172A 100%)',
-    accentColor: '#A78BFA',
+    bgColor: '#111B2C',
+    gradient: 'linear-gradient(135deg, #111B2C 0%, #243A5E 55%, #0F172A 100%)',
+    accentColor: '#8FB6D8',
     image: heroIso
   }
 ];
@@ -103,41 +103,23 @@ const HeroSlider = () => {
 
   return (
     <Box
+      component="section"
+      aria-label="Featured solutions"
       sx={{
         position: 'relative',
         width: '100%',
-        minHeight: { xs: 460, sm: 500, md: 540 },
+        minHeight: { xs: 420, sm: 460, md: 500 },
         background: slide.gradient,
         color: '#ffffff',
         overflow: 'hidden',
-        transition: 'background 0.8s ease-in-out',
+        transition: 'background 400ms ease',
         display: 'flex',
-        alignItems: 'center',
+        flexDirection: 'column',
+        justifyContent: 'center',
         mb: 6
       }}
     >
-      {/* Floating Decorative Ambient Lights */}
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3]
-        }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        style={{
-          position: 'absolute',
-          top: '-10%',
-          right: '10%',
-          width: 400,
-          height: 400,
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${slide.accentColor} 0%, rgba(0,0,0,0) 70%)`,
-          filter: 'blur(60px)',
-          pointerEvents: 'none',
-          zIndex: 1
-        }}
-      />
-
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 }, position: 'relative', zIndex: 2 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 }, px: { xs: 2.5, sm: 3, md: 8 }, position: 'relative', zIndex: 2 }}>
         <AnimatePresence custom={direction} mode="wait">
           <motion.div
             key={currentSlide}
@@ -152,120 +134,90 @@ const HeroSlider = () => {
               
               {/* Slide Text Content */}
               <Box>
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1, duration: 0.5 }}
-                >
-                  <Chip
-                    label={slide.badge}
-                    size="small"
-                    sx={{
-                      bgcolor: 'rgba(255, 255, 255, 0.15)',
-                      color: slide.accentColor,
-                      fontWeight: 900,
-                      fontSize: '0.75rem',
-                      letterSpacing: '0.08em',
-                      backdropFilter: 'blur(8px)',
-                      border: `1px solid ${slide.accentColor}44`,
-                      px: 1.5,
-                      py: 0.5,
-                      mb: 2.5
-                    }}
-                  />
-                </motion.div>
+                <Chip
+                  label={slide.badge}
+                  size="small"
+                  sx={{
+                    bgcolor: 'rgba(255, 255, 255, 0.14)',
+                    color: slide.accentColor,
+                    fontWeight: 800,
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.08em',
+                    border: `1px solid ${slide.accentColor}44`,
+                    px: 1.25,
+                    py: 0.5,
+                    mb: 2
+                  }}
+                />
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
+                <Typography
+                  variant="h1"
+                  sx={{
+                    fontSize: 'var(--text-display)',
+                    fontWeight: 800,
+                    lineHeight: 1.15,
+                    mb: 2,
+                    letterSpacing: '-0.02em'
+                  }}
                 >
-                  <Typography
-                    variant="h1"
+                  {slide.title}
+                </Typography>
+
+                <Typography
+                  variant="body1"
+                  sx={{
+                    color: 'rgba(255, 255, 255, 0.88)',
+                    fontSize: 'var(--text-lg)',
+                    mb: 3.5,
+                    lineHeight: 1.6,
+                    maxWidth: '60ch'
+                  }}
+                >
+                  {slide.subtitle}
+                </Typography>
+
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                  <Button
+                    component={RouterLink}
+                    to={slide.primaryCtaLink}
+                    data-track="cta"
+                    data-track-location="hero_slider"
+                    data-track-label={slide.primaryCtaText}
+                    variant="contained"
+                    size="large"
+                    startIcon={<ShopIcon />}
                     sx={{
-                      fontSize: { xs: '2rem', sm: '2.5rem', md: '3.25rem' },
-                      fontWeight: 900,
-                      lineHeight: 1.15,
-                      mb: 2,
-                      letterSpacing: '-0.02em',
-                      textShadow: '0 4px 12px rgba(0,0,0,0.3)'
+                      bgcolor: slide.accentColor,
+                      color: '#0F172A',
+                      fontWeight: 800,
+                      px: 3,
+                      borderRadius: '10px',
+                      '&:hover': { bgcolor: '#ffffff', color: '#0F172A' }
                     }}
                   >
-                    {slide.title}
-                  </Typography>
-                </motion.div>
+                    {slide.primaryCtaText}
+                  </Button>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.5 }}
-                >
-                  <Typography
-                    variant="body1"
+                  <Button
+                    component={RouterLink}
+                    to={slide.secondaryCtaLink}
+                    data-track="cta"
+                    data-track-location="hero_slider"
+                    data-track-label={slide.secondaryCtaText}
+                    variant="outlined"
+                    size="large"
                     sx={{
-                      color: 'rgba(255, 255, 255, 0.85)',
-                      fontSize: { xs: '0.95rem', md: '1.1rem' },
-                      mb: 4,
-                      lineHeight: 1.6,
-                      maxWidth: 600
+                      color: '#ffffff',
+                      borderColor: 'rgba(255, 255, 255, 0.45)',
+                      fontWeight: 700,
+                      px: 3,
+                      borderRadius: '10px',
+                      '&:hover': { borderColor: '#ffffff', bgcolor: 'rgba(255, 255, 255, 0.12)' }
                     }}
                   >
-                    {slide.subtitle}
-                  </Typography>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                >
-                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                    <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
-                      <Button
-                        component={RouterLink}
-                        to={slide.primaryCtaLink}
-                        variant="contained"
-                        size="large"
-                        startIcon={<ShopIcon />}
-                        sx={{
-                          bgcolor: slide.accentColor,
-                          color: '#0F172A',
-                          fontWeight: 900,
-                          px: 3.5,
-                          py: 1.4,
-                          fontSize: '0.95rem',
-                          borderRadius: 2.5,
-                          boxShadow: `0 8px 24px ${slide.accentColor}55`,
-                          '&:hover': { bgcolor: '#ffffff', color: '#0F172A' }
-                        }}
-                      >
-                        {slide.primaryCtaText}
-                      </Button>
-                    </motion.div>
-
-                    <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
-                      <Button
-                        component={RouterLink}
-                        to={slide.secondaryCtaLink}
-                        variant="outlined"
-                        size="large"
-                        sx={{
-                          color: '#ffffff',
-                          borderColor: 'rgba(255, 255, 255, 0.4)',
-                          fontWeight: 700,
-                          px: 3,
-                          py: 1.4,
-                          fontSize: '0.95rem',
-                          borderRadius: 2.5,
-                          backdropFilter: 'blur(4px)',
-                          '&:hover': { borderColor: '#ffffff', bgcolor: 'rgba(255, 255, 255, 0.15)' }
-                        }}
-                      >
-                        {slide.secondaryCtaText}
-                      </Button>
-                    </motion.div>
-                  </Stack>
-                </motion.div>
+                    {slide.secondaryCtaText}
+                  </Button>
+                </Stack>
               </Box>
 
               {/* Slide Visual Image Card */}
@@ -277,58 +229,105 @@ const HeroSlider = () => {
                   position: 'relative'
                 }}
               >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.2, duration: 0.6 }}
-                  whileHover={{ scale: 1.02 }}
+                <Box
+                  sx={{
+                    width: '100%',
+                    aspectRatio: '16 / 10',
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    boxShadow: 'var(--shadow-lg)',
+                    border: '1px solid rgba(255,255,255,0.18)',
+                    bgcolor: '#0F172A'
+                  }}
                 >
                   <Box
+                    component="img"
+                    src={slide.image}
+                    alt={slide.title}
+                    width={520}
+                    height={325}
+                    loading="eager"
+                    fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
+                    decoding="async"
                     sx={{
                       width: '100%',
-                      maxHeight: 340,
-                      borderRadius: 4,
-                      overflow: 'hidden',
-                      boxShadow: '0 24px 48px rgba(0,0,0,0.5)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                      bgcolor: 'rgba(0,0,0,0.2)',
-                      backdropFilter: 'blur(10px)'
+                      height: '100%',
+                      display: 'block',
+                      objectFit: 'cover'
                     }}
-                  >
-                    <Box
-                      component="img"
-                      src={slide.image}
-                      alt={slide.title}
-                      sx={{
-                        width: '100%',
-                        height: 340,
-                        objectFit: 'cover',
-                        filter: 'brightness(0.95)'
-                      }}
-                    />
-                  </Box>
-                </motion.div>
+                  />
+                </Box>
               </Box>
             </Box>
           </motion.div>
         </AnimatePresence>
+
+        {/* Mobile Bottom Controls (prevents arrows from overlapping hero text on <900px) */}
+        <Box
+          sx={{
+            display: { xs: 'flex', md: 'none' },
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            mt: 3.5,
+            pt: 2,
+            borderTop: '1px solid rgba(255,255,255,0.12)'
+          }}
+        >
+          <IconButton
+            onClick={handlePrev}
+            aria-label="Previous slide"
+            sx={{ color: 'white', bgcolor: 'rgba(255,255,255,0.1)', '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' } }}
+          >
+            <PrevIcon fontSize="small" />
+          </IconButton>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            {SLIDES.map((_, idx) => (
+              <IconButton
+                key={idx}
+                onClick={() => {
+                  setDirection(idx > currentSlide ? 1 : -1);
+                  setCurrentSlide(idx);
+                }}
+                aria-label={`Go to slide ${idx + 1}`}
+                aria-current={currentSlide === idx ? 'true' : undefined}
+                sx={{ p: 1, minWidth: 32, minHeight: 32 }}
+              >
+                <Box
+                  sx={{
+                    width: currentSlide === idx ? 24 : 8,
+                    height: 8,
+                    borderRadius: 4,
+                    bgcolor: currentSlide === idx ? slide.accentColor : 'rgba(255,255,255,0.4)',
+                    transition: 'width 200ms ease, background-color 200ms ease'
+                  }}
+                />
+              </IconButton>
+            ))}
+          </Box>
+          <IconButton
+            onClick={handleNext}
+            aria-label="Next slide"
+            sx={{ color: 'white', bgcolor: 'rgba(255,255,255,0.1)', '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' } }}
+          >
+            <NextIcon fontSize="small" />
+          </IconButton>
+        </Box>
       </Container>
 
-      {/* Slide Navigation Controls */}
+      {/* Desktop Side Navigation Controls */}
       <IconButton
         onClick={handlePrev}
-        aria-label="Previous Slide"
+        aria-label="Previous slide"
         sx={{
+          display: { xs: 'none', md: 'inline-flex' },
           position: 'absolute',
           left: 16,
           top: '50%',
           transform: 'translateY(-50%)',
           color: 'white',
-          bgcolor: 'rgba(0,0,0,0.3)',
-          backdropFilter: 'blur(8px)',
-          border: '1px solid rgba(255,255,255,0.15)',
-          '&:hover': { bgcolor: 'rgba(0,0,0,0.7)', transform: 'translateY(-50%) scale(1.1)' },
-          transition: 'all 0.2s ease',
+          bgcolor: 'rgba(15, 23, 42, 0.55)',
+          border: '1px solid rgba(255,255,255,0.2)',
+          '&:hover': { bgcolor: 'rgba(15, 23, 42, 0.85)' },
           zIndex: 3
         }}
       >
@@ -337,53 +336,56 @@ const HeroSlider = () => {
 
       <IconButton
         onClick={handleNext}
-        aria-label="Next Slide"
+        aria-label="Next slide"
         sx={{
+          display: { xs: 'none', md: 'inline-flex' },
           position: 'absolute',
           right: 16,
           top: '50%',
           transform: 'translateY(-50%)',
           color: 'white',
-          bgcolor: 'rgba(0,0,0,0.3)',
-          backdropFilter: 'blur(8px)',
-          border: '1px solid rgba(255,255,255,0.15)',
-          '&:hover': { bgcolor: 'rgba(0,0,0,0.7)', transform: 'translateY(-50%) scale(1.1)' },
-          transition: 'all 0.2s ease',
+          bgcolor: 'rgba(15, 23, 42, 0.55)',
+          border: '1px solid rgba(255,255,255,0.2)',
+          '&:hover': { bgcolor: 'rgba(15, 23, 42, 0.85)' },
           zIndex: 3
         }}
       >
         <NextIcon fontSize="small" />
       </IconButton>
 
-      {/* Slide Indicators */}
+      {/* Desktop Slide Indicators */}
       <Box
         sx={{
+          display: { xs: 'none', md: 'flex' },
           position: 'absolute',
-          bottom: 20,
+          bottom: 16,
           left: '50%',
           transform: 'translateX(-50%)',
-          display: 'flex',
-          gap: 1.5,
+          gap: 0.5,
           zIndex: 3
         }}
       >
         {SLIDES.map((_, idx) => (
-          <Box
+          <IconButton
             key={idx}
             onClick={() => {
               setDirection(idx > currentSlide ? 1 : -1);
               setCurrentSlide(idx);
             }}
-            sx={{
-              width: currentSlide === idx ? 36 : 10,
-              height: 10,
-              borderRadius: 5,
-              bgcolor: currentSlide === idx ? slide.accentColor : 'rgba(255,255,255,0.35)',
-              cursor: 'pointer',
-              transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-              boxShadow: currentSlide === idx ? `0 0 10px ${slide.accentColor}` : 'none'
-            }}
-          />
+            aria-label={`Go to slide ${idx + 1}`}
+            aria-current={currentSlide === idx ? 'true' : undefined}
+            sx={{ p: 1, minWidth: 36, minHeight: 36 }}
+          >
+            <Box
+              sx={{
+                width: currentSlide === idx ? 28 : 10,
+                height: 8,
+                borderRadius: 4,
+                bgcolor: currentSlide === idx ? slide.accentColor : 'rgba(255,255,255,0.4)',
+                transition: 'width 200ms ease, background-color 200ms ease'
+              }}
+            />
+          </IconButton>
         ))}
       </Box>
     </Box>

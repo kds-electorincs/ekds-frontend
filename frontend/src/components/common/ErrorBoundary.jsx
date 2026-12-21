@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Container, Typography, Button, Paper } from '@mui/material';
 import { Warning as ErrorOutlineIcon, Replay as ReplayIcon } from '@mui/icons-material';
+import { track } from '../../lib/analytics';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -14,6 +15,10 @@ class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
+    track('app_error', {
+      error_message: String(error?.message || 'Unknown runtime error').slice(0, 120),
+      page_path: typeof window !== 'undefined' ? window.location.pathname : '',
+    });
   }
 
   handleReload = () => {

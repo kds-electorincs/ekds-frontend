@@ -14,6 +14,11 @@ import {
 } from '@mui/icons-material';
 import notification from '../utils/notification';
 import { submitToWeb3Forms } from '../services/web3formsService';
+import { track } from '../lib/analytics';
+import { getAttributionParams } from '../lib/utm';
+import SeoHead from '../components/common/SeoHead';
+import { CONTACT_FAQS, SITE_URL } from '../config/seoConfig';
+import { buildFaqNode } from '../lib/schema';
 
 const FAQS = [
   {
@@ -41,6 +46,14 @@ const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [formStarted, setFormStarted] = useState(false);
+
+  const handleFormStart = () => {
+    if (!formStarted) {
+      setFormStarted(true);
+      track('form_start', { form_id: 'contact_form', form_name: 'Contact Us Inquiry' });
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,6 +87,12 @@ const Contact = () => {
     setSubmitting(false);
 
     if (success) {
+      track('generate_lead', {
+        form_id: 'contact_form',
+        form_name: 'Contact Us Inquiry',
+        lead_type: 'contact',
+        ...getAttributionParams(),
+      });
       setSubmitted(true);
       notification.success('Thank you! Your enquiry has been dispatched to our sales team.');
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
@@ -85,6 +104,13 @@ const Contact = () => {
 
   return (
     <Box sx={{ pb: 8, bgcolor: 'background.default' }}>
+      <SeoHead
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Contact', url: '/contact' },
+        ]}
+        extraSchemas={[buildFaqNode(CONTACT_FAQS, `${SITE_URL}/contact`)]}
+      />
       
       {/* 1. HERO BANNER */}
       <Box
@@ -206,7 +232,7 @@ const Contact = () => {
                 </Alert>
               )}
 
-              <Box component="form" onSubmit={handleSubmit}>
+              <Box component="form" onSubmit={handleSubmit} onFocus={handleFormStart}>
                 <Grid container spacing={2.5}>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <TextField

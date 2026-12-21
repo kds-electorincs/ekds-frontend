@@ -1,0 +1,148 @@
+/* ═══════════════════════════════════════════════════════════════
+   KDS ELECTRONICS — DESIGN SYSTEM TOKENS (SINGLE SOURCE OF TRUTH)
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Neutral Scale (Slate, 10 steps) ── */
+  --color-neutral-50: #F8FAFC;
+  --color-neutral-100: #F1F5F9;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-300: #CBD5E1;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #64748B;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1E293B;
+  --color-neutral-900: #0F172A;
+  --color-neutral-950: #090D16;
+
+  /* ── Primary Brand Scale (Midnight Navy) ── */
+  --color-primary-50: #EDF4FA;
+  --color-primary-100: #CFE3F1;
+  --color-primary-200: #A9CBE3;
+  --color-primary-300: #8FB6D8;
+  --color-primary-400: #5F86A6;
+  --color-primary-500: #243A5E;
+  --color-primary-600: #1E3050;
+  --color-primary-700: #16243C;
+  --color-primary-800: #111B2C;
+  --color-primary-900: #0B1320;
+
+  /* ── Semantic Colors ── */
+  --color-success-50: #ECFDF5;
+  --color-success-500: #10B981;
+  --color-success-700: #047857;
+
+  --color-warning-50: #FFFBEB;
+  --color-warning-500: #F59E0B;
+  --color-warning-700: #B45309;
+
+  --color-danger-50: #FEF2F2;
+  --color-danger-500: #EF4444;
+  --color-danger-700: #B91C1C;
+
+  --color-info-50: #EFF6FF;
+  --color-info-500: #3B82F6;
+  --color-info-700: #1D4ED8;
+
+  /* ── Surface, Background, Border & Text Roles ── */
+  --surface-page: #F6F9FC;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #EDF4FA;
+  --surface-dark: #111B2C;
+
+  --border-subtle: #E2ECF5;
+  --border-default: #CBD5E1;
+  --border-strong: #243A5E;
+
+  --text-primary: #16243C;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+  --text-link: #243A5E;
+
+  /* ── Typography ── */
+  --font-sans: 'Inter Variable', 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* Fluid Type Scale (16px minimum body on mobile) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-3xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+  --text-display: clamp(1.875rem, 1.4rem + 2vw, 3.125rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+  --measure-prose: 68ch;
+
+  /* ── Spacing (4px base scale) ── */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+
+  /* ── Radius Scale (3 core steps) ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* ── Elevation Scale (3 steps) ── */
+  --shadow-sm: 0 1px 2px rgba(22, 36, 60, 0.06);
+  --shadow-md: 0 6px 16px -2px rgba(22, 36, 60, 0.08), 0 2px 6px -1px rgba(22, 36, 60, 0.04);
+  --shadow-lg: 0 16px 32px -6px rgba(22, 36, 60, 0.14), 0 6px 14px -3px rgba(22, 36, 60, 0.06);
+
+  /* ── Z-Index Scale ── */
+  --z-base: 1;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+
+  /* ── Layout ── */
+  --container-max: 1320px;
+  --touch-target-min: 44px;
+
+  /* ── Motion ── */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Legacy Compatibility Aliases (mapped to tokens) ── */
+  --kds-primary: var(--color-primary-500);
+  --kds-primary-dark: var(--color-primary-700);
+  --kds-primary-light: var(--color-primary-400);
+  --kds-secondary: var(--color-primary-300);
+  --kds-secondary-light: var(--color-primary-100);
+  --kds-accent: #38BDF8;
+  --kds-bg: var(--surface-page);
+  --kds-surface: var(--surface-card);
+  --ease-out-expo: var(--ease-out);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-xs: var(--shadow-sm);
+  --shadow-xl: var(--shadow-lg);
+  --shadow-card-hover: var(--shadow-lg);
+}
+
+/* Metric-matched fallback font to prevent CLS during Inter swap */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}

@@ -13,10 +13,17 @@ import {
   Star as StarIcon
 } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router-dom';
+import SeoHead from '../components/common/SeoHead';
 
 const About = () => {
   return (
     <Box sx={{ pb: 8, bgcolor: 'background.default' }}>
+      <SeoHead
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'About Us', url: '/about' },
+        ]}
+      />
       
       {/* 1. HERO BANNER */}
       <Box
@@ -31,11 +38,11 @@ const About = () => {
       >
         <Container maxWidth="md">
           <Chip label="ABOUT KDS ELECTRONICS" size="small" sx={{ bgcolor: 'secondary.main', color: 'primary.dark', fontWeight: 900, mb: 2 }} />
-          <Typography variant="h2" sx={{ fontWeight: 900, mb: 2, fontSize: { xs: '2rem', md: '3.25rem' } }}>
+          <Typography variant="h1" sx={{ fontWeight: 900, mb: 2, fontSize: { xs: '2rem', md: '3.25rem' } }}>
             Powering Global Electronics Innovation
           </Typography>
-          <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '1.1rem', lineHeight: 1.7, maxWidth: 720, mx: 'auto' }}>
-            We are an authorized, franchised distributor of active, passive, and electromechanical components delivering zero-defect supply chain solutions to OEMs, engineers, and manufacturers worldwide.
+          <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.88)', fontSize: '1.1rem', lineHeight: 1.7, maxWidth: 720, mx: 'auto' }}>
+            KDS Electronics Ltd is an ISO 9001:2015-focused electronic components distributor headquartered in Rajkot, India. We supply traceable semiconductors, passive components, and industrial spares to OEMs and engineers in India and worldwide with BOM quoting and same-day dispatch on in-stock orders.
           </Typography>
         </Container>
       </Box>

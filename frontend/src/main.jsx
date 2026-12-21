@@ -3,7 +3,11 @@ import { createRoot } from 'react-dom/client'
 import { ThemeProvider } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
 import { BrowserRouter } from 'react-router-dom'
+import '@fontsource-variable/inter'
+import { initGtm } from './lib/gtm'
 import theme from './theme'
+
+initGtm()
 import './index.css'
 import { AuthProvider } from './context/AuthContext'
 import { CurrencyProvider } from './context/CurrencyContext'

@@ -10,6 +10,7 @@ import notification from '../utils/notification';
 import { useAuth } from '../context/AuthContext';
 import { ROLES } from '../constants/roles';
 import BrandLogo from '../components/common/BrandLogo';
+import { track } from '../lib/analytics';
 
 const schema = yup.object({
   email: yup.string().email('Invalid email').required('Email is required'),
@@ -38,6 +39,7 @@ const Login = () => {
         email: data.email,
         password: data.password
       });
+      track('login', { method: 'password' });
 
       // Redirect based on role (AuthContext now normalizes this to a single string like 'SUPER_ADMIN')
       const isAdminRole = Object.values(ROLES).includes(user.role) || 
@@ -75,8 +77,10 @@ const Login = () => {
           <Box sx={{ mb: 3 }}>
             <TextField
               fullWidth
+              type="email"
               label="Email Address"
               autoComplete="username"
+              slotProps={{ htmlInput: { inputMode: 'email' } }}
               {...register('email')}
               error={!!errors.email}
               helperText={errors.email?.message}
@@ -96,7 +100,11 @@ const Login = () => {
                 input: {
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                      <IconButton
+                        onClick={() => setShowPassword(!showPassword)}
+                        edge="end"
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      >
                         {showPassword ? <VisibilityOff /> : <Visibility />}
                       </IconButton>
                     </InputAdornment>

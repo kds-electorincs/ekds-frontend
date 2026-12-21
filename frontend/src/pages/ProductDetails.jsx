@@ -29,6 +29,9 @@ import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import ProductCard from '../components/ProductCard';
 import { formatPrice, getTierForQty, CONTACT_US } from '../utils/priceUtils';
+import SeoHead from '../components/common/SeoHead';
+import { SITE_URL } from '../config/seoConfig';
+import { buildProductNode } from '../lib/schema';
 
 const CDN_BASE = import.meta.env.CDN_BASE_URL || import.meta.env.VITE_CDN_BASE_URL || '';
 
@@ -411,8 +414,48 @@ const ProductDetails = () => {
     notification.info(`Part Number ${partNumber} copied to clipboard!`);
   };
 
+  const canonicalProductPath = `/product/${product.slug || product.id || id}`;
+  const productCanonicalUrl = `${SITE_URL}${canonicalProductPath}`;
+  const productSchemaPrice =
+    product.fromPriceScaled != null
+      ? Number((product.fromPriceScaled / Math.pow(10, product.priceScale ?? 4)).toFixed(2))
+      : undefined;
+  const primaryImgUrl = resolveS3Url(
+    product.primaryImageUrl ||
+      product.imageUrl ||
+      product.image ||
+      product.primaryImage?.objectKey ||
+      product.primaryImage?.url
+  );
+
   return (
     <Container maxWidth="lg" sx={{ pb: 10, pt: 2 }}>
+      <SeoHead
+        title={`${partNumber} — ${name}`.slice(0, 60)}
+        description={description.slice(0, 155)}
+        canonicalPath={canonicalProductPath}
+        ogType="product"
+        ogImage={primaryImgUrl || undefined}
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Component Catalog', url: '/products' },
+          { name: partNumber, url: canonicalProductPath },
+        ]}
+        extraSchemas={[
+          buildProductNode({
+            name: `${partNumber} ${name}`,
+            description,
+            sku: partNumber,
+            mpn: partNumber,
+            brand: typeof manufacturer === 'string' ? manufacturer : undefined,
+            image: primaryImgUrl,
+            canonical: productCanonicalUrl,
+            price: productSchemaPrice,
+            currency: product.currency || currency || 'INR',
+            inStock: stock > 0,
+          }),
+        ]}
+      />
       {/* 1. Breadcrumbs Navigation */}
       <Box sx={{ py: 2, borderBottom: '1px solid #D6E4EE', mb: 3 }}>
         <Breadcrumbs separator={<NavigateNextIcon fontSize="small" />}>

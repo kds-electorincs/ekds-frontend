@@ -7,7 +7,7 @@ const FloatingWhatsAppButton = () => {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
   return (
-    <Tooltip title="Chat with us on WhatsApp" placement="right" arrow>
+    <Tooltip title="Chat with us on WhatsApp" placement="left" arrow>
       <Fab
         component="a"
         href={whatsappUrl}
@@ -16,26 +16,26 @@ const FloatingWhatsAppButton = () => {
         aria-label="Chat with us on WhatsApp"
         sx={{
           position: 'fixed',
-          bottom: { xs: 20, md: 24 },
-          left: { xs: 20, md: 24 },
-          zIndex: 1300,
+          bottom: 'max(16px, env(safe-area-inset-bottom))',
+          right: 'max(16px, env(safe-area-inset-right))',
+          zIndex: 'var(--z-modal)',
           backgroundColor: '#25D366',
           color: '#FFFFFF',
-          width: { xs: 54, md: 60 },
-          height: { xs: 54, md: 60 },
-          boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.25)',
-          transition: 'all 0.3s ease-in-out',
+          width: { xs: 48, md: 56 },
+          height: { xs: 48, md: 56 },
+          boxShadow: 'var(--shadow-md)',
+          transition: 'transform var(--duration-fast) ease, background-color var(--duration-fast) ease',
           '&:hover': {
             backgroundColor: '#128C7E',
-            transform: 'scale(1.08)',
-            boxShadow: '0px 6px 16px rgba(0, 0, 0, 0.35)',
+            transform: 'scale(1.06)',
+            boxShadow: 'var(--shadow-lg)',
           },
           '&:active': {
-            transform: 'scale(0.95)',
+            transform: 'scale(0.96)',
           },
         }}
       >
-        <FaWhatsapp style={{ fontSize: '32px' }} />
+        <FaWhatsapp style={{ fontSize: '26px' }} aria-hidden="true" />
       </Fab>
     </Tooltip>
   );

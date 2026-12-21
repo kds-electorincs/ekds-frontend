@@ -11,6 +11,7 @@ import { useParams, useSearchParams, Link as RouterLink } from 'react-router-dom
 import { orderService } from '../services/apiServices';
 import { useCart } from '../context/CartContext';
 import { formatTotal } from '../utils/priceUtils';
+import { trackEcommerce } from '../lib/analytics';
 
 const POLL_INTERVAL_MS = 3000;
 const POLL_TIMEOUT_MS = 20000;
@@ -89,6 +90,37 @@ const OrderStatus = () => {
     return () => clearTimeout(pollTimer.current);
   }, [order, paymentHint, loadOrder, fetchCart]);
 
+  const isPaid = order?.paymentStatus === 'PAID';
+  const amounts = order?.amounts || {};
+
+  useEffect(() => {
+    if (!isPaid || !orderNumber || !order) return;
+    const dedupeKey = `kds_tracked_order_${orderNumber}`;
+    try {
+      if (sessionStorage.getItem(dedupeKey)) return;
+      sessionStorage.setItem(dedupeKey, '1');
+      const scale = Math.pow(10, order.priceScale ?? 4);
+      const value = amounts.grandTotalScaled != null ? Number((amounts.grandTotalScaled / scale).toFixed(2)) : 0;
+      const tax = amounts.gstTotalScaled != null ? Number((amounts.gstTotalScaled / scale).toFixed(2)) : 0;
+      const shipping = amounts.deliveryChargeScaled != null ? Number((amounts.deliveryChargeScaled / scale).toFixed(2)) : 0;
+      trackEcommerce('purchase', {
+        transaction_id: String(order.orderNumber || orderNumber),
+        currency: order.currency || 'INR',
+        value,
+        tax,
+        shipping,
+        items: (order.items || []).map((item) => ({
+          item_id: String(item.productId || item.sku || item.id || ''),
+          item_name: item.productName || item.name || 'Electronic Component',
+          quantity: item.quantity || 1,
+          price: item.unitPriceScaled != null ? Number((item.unitPriceScaled / scale).toFixed(2)) : 0,
+        })),
+      });
+    } catch {
+      // Ignore analytics errors
+    }
+  }, [isPaid, orderNumber, order, amounts]);
+
   if (loading) {
     return (
       <Container maxWidth="md" sx={{ py: 10, textAlign: 'center' }}>
@@ -115,9 +147,6 @@ const OrderStatus = () => {
 
   const paymentUi = PAYMENT_STATUS_UI[order.paymentStatus] || { label: order.paymentStatus, color: 'default' };
   const showConfirming = polling && order.paymentStatus === 'PENDING';
-  const isPaid = order.paymentStatus === 'PAID';
-
-  const amounts = order.amounts || {};
   const isGujarat = order.shippingStateCode === '24' || amounts.cgstInrScaled > 0;
 
   return (

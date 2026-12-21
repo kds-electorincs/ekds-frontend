@@ -1,0 +1,16 @@
+# KDS Electronics Ltd
+
+> Authorized industrial distributor of electronic components, semiconductors, passives, and electromechanical parts serving OEMs and engineers in India and worldwide.
+
+## Core Pages
+- [Home](https://kdselectronics.com/): Overview of electronic component supply, BOM quoting, and ISO 9001:2015 traceable sourcing.
+- [Product Catalog](https://kdselectronics.com/products): Searchable catalog of capacitors, microcontrollers, semiconductors, and industrial spares.
+- [About Us](https://kdselectronics.com/about): Company background, quality assurance, and global supply chain capabilities.
+- [Contact & BOM Quotes](https://kdselectronics.com/contact): Sales desk, Rajkot India headquarters, and bulk OEM quotation FAQs.
+- [Privacy Policy](https://kdselectronics.com/privacy-policy): DPDP Act 2023 privacy notice and cookie consent terms.
+
+## Contact
+- Legal Name: K&DS Electronic Limited
+- Location: MM Enterprise, 7-Maninagar Main Rd, near Ashok Garden, Mavadi Plot, Rajkot, Gujarat 360004, IN
+- Email: Prakash@kdselectronics.com
+- Phone: +91 99258 01333

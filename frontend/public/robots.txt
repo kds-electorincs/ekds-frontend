@@ -1,0 +1,53 @@
+# KDS Electronics Ltd — Crawler & AI Search Policy
+# Search & retrieval crawlers are allowed on public catalog/info routes.
+# Non-public portals, cart/checkout, and internal search query URLs are disallowed.
+# Training-only crawlers (GPTBot, Google-Extended, CCBot, Applebot-Extended) are
+# currently allowed for maximum visibility; update below if you prefer to opt out.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /user/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /register
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /accept-invitation/
+Disallow: /accept-invite
+Disallow: /orders
+Disallow: /*?search=
+Disallow: /*&search=
+
+Sitemap: https://kdselectronics.com/sitemap.xml

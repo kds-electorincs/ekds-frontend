@@ -27,11 +27,12 @@ import { useAuth } from '../../context/AuthContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useCart } from '../../context/CartContext';
 import CartDrawer from '../cart/CartDrawer';
-import { categoryPublicService, productService, searchService } from '../../services/apiServices';
+import { categoryPublicService, productPublicService, searchService } from '../../services/apiServices';
 import { ROLES } from '../../constants/roles';
 import { formatPrice as formatScaledPrice } from '../../utils/priceUtils';
 import BrandLogo from './BrandLogo';
 import EmailVerificationBanner from './EmailVerificationBanner';
+import { track } from '../../lib/analytics';
 
 const Header = () => {
   const { cartItemCount, toggleCartDrawer } = useCart();
@@ -137,7 +138,7 @@ const Header = () => {
                 const pName = (p.name || p.title || '').toLowerCase();
                 const pMpn = (p.mpn || p.partNumber || p.sku || '').toLowerCase();
                 const pBrand = (p.brand || p.manufacturer || '').toLowerCase();
-                const pCat = (typeof p.category === 'object' ? p.category?.name : (p.category || '')).toLowerCase();
+                const pCat = ((typeof p.category === 'object' ? p.category?.name : p.category) || '').toLowerCase();
                 return pName.includes(qLower) || pMpn.includes(qLower) || pBrand.includes(qLower) || pCat.includes(qLower);
               });
               items = filtered.slice(0, 6);
@@ -164,6 +165,7 @@ const Header = () => {
     e.preventDefault();
     setShowSuggestions(false);
     if (searchVal.trim()) {
+      track('search', { search_term: searchVal.trim().slice(0, 100), search_location: 'header' });
       navigate(`/products?search=${encodeURIComponent(searchVal.trim())}`);
     } else {
       navigate('/products');
@@ -198,22 +200,23 @@ const Header = () => {
       }}
     >
       {/* 1. Top Enterprise Announcement & Utility Bar */}
-      <Box sx={{ backgroundColor: '#111B2C', color: '#ffffff', px: { xs: 2, lg: 6 }, py: 0.6, fontSize: '0.75rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: 1440, mx: 'auto' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Chip label="ISO 9001:2015" size="small" sx={{ height: 18, fontSize: '0.65rem', bgcolor: 'secondary.main', color: 'primary.dark', fontWeight: 800 }} />
-            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 500, display: { xs: 'none', sm: 'inline' } }}>
-              ⚡ Free Express Delivery on Bulk Orders over ₹15,000 | 100% Genuine Traceable Components
+      <Box sx={{ backgroundColor: 'var(--surface-dark)', color: 'var(--text-inverse)', px: { xs: 1.5, sm: 3, lg: 6 }, py: 0.75, fontSize: '0.75rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: 1320, mx: 'auto', gap: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
+            <Chip label="ISO 9001:2015" size="small" sx={{ height: 20, fontSize: '0.6875rem', bgcolor: 'secondary.main', color: 'primary.dark', fontWeight: 800 }} />
+            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 500, display: { xs: 'none', md: 'inline' } }}>
+              Free Express Delivery on Bulk Orders over ₹15,000 | 100% Genuine Traceable Components
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2.5 }, flexShrink: 0 }}>
             {showCurrencySelector && supportedCurrencies.length > 1 && (
               <Select
                 value={currency || 'INR'}
                 onChange={(e) => setCurrency(e.target.value)}
                 size="small"
                 variant="standard"
+                inputProps={{ 'aria-label': 'Select currency' }}
                 sx={{
                   color: 'white',
                   fontSize: '0.75rem',
@@ -228,17 +231,19 @@ const Header = () => {
                 ))}
               </Select>
             )}
-            <RouterLink to="/about" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none', fontWeight: 600 }}>
-              About Us
-            </RouterLink>
-            <RouterLink to="/contact" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none', fontWeight: 600 }}>
-              Contact
-            </RouterLink>
-            {user && (
-              <RouterLink to="/user/orders" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none', fontWeight: 600 }}>
-                Order Tracking
+            <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 2.5 }}>
+              <RouterLink to="/about" style={{ color: 'rgba(255,255,255,0.88)', textDecoration: 'none', fontWeight: 600 }}>
+                About Us
               </RouterLink>
-            )}
+              <RouterLink to="/contact" style={{ color: 'rgba(255,255,255,0.88)', textDecoration: 'none', fontWeight: 600 }}>
+                Contact
+              </RouterLink>
+              {user && (
+                <RouterLink to="/user/orders" style={{ color: 'rgba(255,255,255,0.88)', textDecoration: 'none', fontWeight: 600 }}>
+                  Order Tracking
+                </RouterLink>
+              )}
+            </Box>
           </Box>
         </Box>
       </Box>
@@ -247,47 +252,80 @@ const Header = () => {
       <EmailVerificationBanner />
 
       {/* 2. Main E-Commerce Header Navigation */}
-      <AppBar position="static" sx={{ backgroundColor: '#ffffff', color: 'text.primary', boxShadow: 'none', borderBottom: '1px solid #E2ECF5', px: { xs: 1.5, sm: 3, md: 6 }, py: 1 }}>
-        <Toolbar disableGutters sx={{ display: 'flex', justifyContent: 'space-between', gap: { xs: 1.5, md: 3 }, maxWidth: 1440, mx: 'auto', width: '100%' }}>
-          
+      <AppBar position="static" sx={{ backgroundColor: '#ffffff', color: 'text.primary', boxShadow: 'none', borderBottom: '1px solid var(--border-subtle)', px: { xs: 1.5, sm: 3, lg: 6 }, py: { xs: 1, md: 1.25 } }}>
+        <Toolbar
+          disableGutters
+          sx={{
+            display: 'flex',
+            flexWrap: { xs: 'wrap', md: 'nowrap' },
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            rowGap: 1.25,
+            columnGap: { xs: 1, sm: 2, md: 3 },
+            maxWidth: 1320,
+            mx: 'auto',
+            width: '100%'
+          }}
+        >
           {/* Logo & Mobile Menu Toggle */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, order: 1, flexShrink: 0 }}>
             {isMobile && (
-              <IconButton onClick={() => setDrawerOpen(true)} color="primary" aria-label="open mobile navigation drawer">
+              <IconButton
+                onClick={() => setDrawerOpen(true)}
+                color="primary"
+                aria-label="Open navigation menu"
+                aria-expanded={drawerOpen}
+                aria-controls="mobile-nav-drawer"
+                sx={{ ml: -0.5 }}
+              >
                 <MenuIcon />
               </IconButton>
             )}
             <BrandLogo />
           </Box>
 
-          {/* Search Bar with Live Autocomplete */}
-          <Box sx={{ flexGrow: 1, maxWidth: 620, position: 'relative', mx: { xs: 1, md: 2 } }}>
+          {/* Search Bar with Live Autocomplete (wraps to Row 2 on mobile, centered on md+) */}
+          <Box
+            sx={{
+              order: { xs: 3, md: 2 },
+              width: { xs: '100%', md: 'auto' },
+              flexGrow: { md: 1 },
+              maxWidth: { md: 600 },
+              position: 'relative',
+              mx: { xs: 0, md: 2 }
+            }}
+          >
             <ClickAwayListener onClickAway={() => setShowSuggestions(false)}>
-              <Box component="form" onSubmit={handleSearchSubmit} sx={{ display: 'flex', width: '100%', position: 'relative' }}>
+              <Box component="form" role="search" onSubmit={handleSearchSubmit} sx={{ display: 'flex', width: '100%', position: 'relative' }}>
                 <Paper
                   elevation={0}
                   sx={{
                     display: 'flex',
                     alignItems: 'center',
                     width: '100%',
-                    border: '2px solid #243A5E',
-                    borderRadius: 2,
+                    border: '2px solid var(--color-primary-500)',
+                    borderRadius: '10px',
                     overflow: 'hidden',
                     bgcolor: '#ffffff',
                     height: 44,
-                    boxShadow: '0 2px 8px rgba(36, 58, 94, 0.06)'
+                    boxShadow: 'var(--shadow-sm)'
                   }}
                 >
                   <InputBase
-                    sx={{ ml: 2, flex: 1, fontSize: '0.875rem', color: 'text.primary', fontWeight: 500 }}
-                    placeholder="Search by product name, part number, manufacturer..."
+                    sx={{ ml: 1.75, flex: 1, fontSize: '1rem', color: 'text.primary', fontWeight: 500, minWidth: 0 }}
+                    placeholder="Search part number, product, brand..."
                     value={searchVal}
                     onChange={handleSearchChange}
                     onFocus={() => { if (suggestions.length > 0) setShowSuggestions(true); }}
-                    slotProps={{ input: { 'aria-label': 'Search products' } }}
+                    slotProps={{ input: { 'aria-label': 'Search products by name, part number, or brand' } }}
                   />
                   {searchVal && (
-                    <IconButton size="small" onClick={() => { setSearchVal(''); setSuggestions([]); }} sx={{ mr: 0.5 }}>
+                    <IconButton
+                      size="small"
+                      aria-label="Clear search query"
+                      onClick={() => { setSearchVal(''); setSuggestions([]); setShowSuggestions(false); }}
+                      sx={{ mr: 0.25 }}
+                    >
                       <CloseIcon fontSize="small" />
                     </IconButton>
                   )}
@@ -296,10 +334,21 @@ const Header = () => {
                     variant="contained"
                     color="primary"
                     disableElevation
-                    sx={{ height: '100%', borderRadius: 0, px: { xs: 2, sm: 3 }, fontWeight: 800, display: 'flex', gap: 1 }}
+                    aria-label="Search catalog"
+                    sx={{
+                      height: '100%',
+                      minHeight: 40,
+                      borderRadius: 0,
+                      px: { xs: 2, sm: 2.5 },
+                      fontWeight: 800,
+                      display: 'flex',
+                      gap: 0.75,
+                      flexShrink: 0,
+                      whiteSpace: 'nowrap'
+                    }}
                   >
                     <SearchIcon fontSize="small" />
-                    <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>SEARCH</Box>
+                    <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Search</Box>
                   </Button>
                 </Paper>
 
@@ -370,10 +419,10 @@ const Header = () => {
           </Box>
 
           {/* Action Hub: Cart & Account */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, md: 1.5 } }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.75, sm: 1.5 }, order: { xs: 2, md: 3 }, ml: { xs: 'auto', md: 0 }, flexShrink: 0 }}>
 
             <Tooltip title="Shopping Cart">
-              <IconButton onClick={toggleCartDrawer} sx={{ color: 'primary.main' }} aria-label={`open shopping cart with ${cartItemCount || 0} items`}>
+              <IconButton onClick={toggleCartDrawer} sx={{ color: 'primary.main' }} aria-label={`Open shopping cart with ${cartItemCount || 0} items`}>
                 <Badge badgeContent={cartItemCount || 0} color="secondary">
                   <ShoppingCartIcon />
                 </Badge>
@@ -388,9 +437,10 @@ const Header = () => {
                 <Button
                   onClick={handleUserMenuClick}
                   endIcon={<KeyboardArrowDownIcon />}
-                  sx={{ color: 'primary.main', fontWeight: 700, px: 1.5, border: '1px solid #D6E4EE', borderRadius: 1.5 }}
+                  aria-label="Open account menu"
+                  sx={{ color: 'primary.main', fontWeight: 700, px: { xs: 1, sm: 1.5 }, border: '1px solid var(--border-subtle)', borderRadius: '10px', whiteSpace: 'nowrap', flexShrink: 0 }}
                 >
-                  <AccountCircleIcon sx={{ mr: 0.8 }} />
+                  <AccountCircleIcon sx={{ mr: { xs: 0, lg: 0.8 } }} />
                   <Box component="span" sx={{ display: { xs: 'none', lg: 'inline' }, maxWidth: 110, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {user.name || user.username || 'My Account'}
                   </Box>
@@ -426,8 +476,15 @@ const Header = () => {
                 to="/login"
                 variant="contained"
                 color="primary"
-                size="small"
-                sx={{ fontWeight: 800, borderRadius: 1.5, px: 2.5, py: 0.8 }}
+                sx={{
+                  fontWeight: 800,
+                  borderRadius: '10px',
+                  px: { xs: 1.75, sm: 2.5 },
+                  py: 0.75,
+                  minHeight: 40,
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0
+                }}
               >
                 Sign In
               </Button>
@@ -437,62 +494,80 @@ const Header = () => {
       </AppBar>
 
       {/* 3. Modern Category & Navigation Bar */}
-      <Box sx={{ backgroundColor: 'primary.main', color: 'white', display: { xs: 'none', md: 'block' } }}>
-        <Box sx={{ maxWidth: 1440, mx: 'auto', px: 6, display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 }}>
+      <Box component="nav" aria-label="Primary navigation" sx={{ backgroundColor: 'primary.main', color: 'white', display: { xs: 'none', md: 'block' } }}>
+        <Box sx={{ maxWidth: 1320, mx: 'auto', px: 6, display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 }}>
           
           <Box sx={{ display: 'flex', gap: 3, alignItems: 'center' }}>
-            <RouterLink to="/" style={{ color: location.pathname === '/' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 700 }}>
+            <RouterLink to="/" aria-current={location.pathname === '/' ? 'page' : undefined} style={{ color: location.pathname === '/' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 700 }}>
               Home
             </RouterLink>
-            <RouterLink to="/products" style={{ color: location.pathname === '/products' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 700 }}>
+            <RouterLink to="/products" aria-current={location.pathname === '/products' ? 'page' : undefined} style={{ color: location.pathname === '/products' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 700 }}>
               All Products
             </RouterLink>
-            {/* <RouterLink to="/products?filter=in-stock" style={{ color: 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600 }}>
-              🟢 Ready to Ship
-            </RouterLink> */}
-            <RouterLink to="/about" style={{ color: location.pathname === '/about' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600 }}>
+            <RouterLink to="/about" aria-current={location.pathname === '/about' ? 'page' : undefined} style={{ color: location.pathname === '/about' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600 }}>
               About Us
             </RouterLink>
-            <RouterLink to="/contact" style={{ color: location.pathname === '/contact' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600 }}>
+            <RouterLink to="/contact" aria-current={location.pathname === '/contact' ? 'page' : undefined} style={{ color: location.pathname === '/contact' ? '#8FB6D8' : 'white', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 600 }}>
               Contact Us
             </RouterLink>
           </Box>
 
           <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-            <RouterLink to={user ? "/user/quotations" : "/login"} style={{ color: 'secondary.main', textDecoration: 'none', fontSize: '0.8125rem', fontWeight: 800 }}>
-              📋 Request B2B Bulk Quote
+            <RouterLink to={user ? "/user/quotations" : "/login"} style={{ color: '#CFE3F1', textDecoration: 'none', fontSize: '0.875rem', fontWeight: 700 }}>
+              Request B2B Bulk Quote
             </RouterLink>
           </Box>
         </Box>
       </Box>
 
       {/* 4. Mobile Drawer Navigation */}
-      <Drawer anchor="left" open={drawerOpen} onClose={() => setDrawerOpen(false)} slotProps={{
-        paper: { sx: { width: 300, bgcolor: '#ffffff' } }
-      }}>
-        <Box sx={{ p: 2.5, bgcolor: 'primary.main', color: 'white', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Drawer
+        id="mobile-nav-drawer"
+        anchor="left"
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        slotProps={{
+          paper: { sx: { width: 'min(300px, 85vw)', bgcolor: '#ffffff' } }
+        }}
+      >
+        <Box sx={{ p: 2, bgcolor: 'primary.main', color: 'white', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <BrandLogo light variant="small" />
-          <IconButton onClick={() => setDrawerOpen(false)} sx={{ color: 'white' }}>
+          <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close navigation menu" sx={{ color: 'white' }}>
             <CloseIcon />
           </IconButton>
         </Box>
         <Divider />
-        <List sx={{ pt: 1 }}>
-          <ListItemButton component={RouterLink} to="/" onClick={() => setDrawerOpen(false)}>
+        <List sx={{ pt: 1 }} component="nav" aria-label="Mobile navigation">
+          <ListItemButton component={RouterLink} to="/" selected={location.pathname === '/'} onClick={() => setDrawerOpen(false)}>
             <ListItemText primary="Home" slotProps={{ primary: { fontWeight: 700 } }} />
           </ListItemButton>
-          <ListItemButton component={RouterLink} to="/products" onClick={() => setDrawerOpen(false)}>
+          <ListItemButton component={RouterLink} to="/products" selected={location.pathname === '/products'} onClick={() => setDrawerOpen(false)}>
             <ListItemText primary="Shop Products" slotProps={{ primary: { fontWeight: 700 } }} />
           </ListItemButton>
-          <ListItemButton component={RouterLink} to="/about" onClick={() => setDrawerOpen(false)}>
+          <ListItemButton component={RouterLink} to="/about" selected={location.pathname === '/about'} onClick={() => setDrawerOpen(false)}>
             <ListItemText primary="About Us" slotProps={{ primary: { fontWeight: 700 } }} />
           </ListItemButton>
-          <ListItemButton component={RouterLink} to="/contact" onClick={() => setDrawerOpen(false)}>
+          <ListItemButton component={RouterLink} to="/contact" selected={location.pathname === '/contact'} onClick={() => setDrawerOpen(false)}>
             <ListItemText primary="Contact Us" slotProps={{ primary: { fontWeight: 700 } }} />
           </ListItemButton>
           <ListItemButton component={RouterLink} to={user ? "/user/quotations" : "/login"} onClick={() => setDrawerOpen(false)}>
             <ListItemText primary="Request B2B Quote" slotProps={{ primary: { fontWeight: 700, color: 'primary.main' } }} />
           </ListItemButton>
+          <Divider sx={{ my: 1 }} />
+          {user ? (
+            <>
+              <ListItemButton component={RouterLink} to="/user/dashboard" onClick={() => setDrawerOpen(false)}>
+                <ListItemText primary="My Account" slotProps={{ primary: { fontWeight: 600 } }} />
+              </ListItemButton>
+              <ListItemButton component={RouterLink} to="/user/orders" onClick={() => setDrawerOpen(false)}>
+                <ListItemText primary="Order History" slotProps={{ primary: { fontWeight: 600 } }} />
+              </ListItemButton>
+            </>
+          ) : (
+            <ListItemButton component={RouterLink} to="/login" onClick={() => setDrawerOpen(false)}>
+              <ListItemText primary="Sign In / Register" slotProps={{ primary: { fontWeight: 700, color: 'primary.main' } }} />
+            </ListItemButton>
+          )}
         </List>
       </Drawer>
 

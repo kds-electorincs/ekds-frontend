@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
-import { motion } from 'framer-motion';
 
 const BrandLogo = ({ variant = 'default', light = false, sx = {} }) => {
   const [imgError, setImgError] = useState(false);
@@ -14,38 +13,36 @@ const BrandLogo = ({ variant = 'default', light = false, sx = {} }) => {
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
+        flexShrink: 0,
         gap: 1.5,
         textDecoration: 'none',
         cursor: 'pointer',
         userSelect: 'none',
-        transition: 'transform 0.25s ease, filter 0.25s ease',
+        borderRadius: 1,
+        transition: 'opacity var(--duration-fast) ease',
         '&:hover': {
-          transform: 'translateY(-1px) scale(1.01)',
-          filter: 'drop-shadow(0 4px 12px rgba(143, 182, 216, 0.4))'
+          opacity: 0.9,
         },
         ...sx
       }}
     >
       {!imgError ? (
-        <motion.div
-          whileHover={{ scale: 1.03 }}
-          transition={{ duration: 0.3 }}
-          style={{ cursor: 'pointer', display: 'inline-flex' }}
-        >
-          <Box
-            component="img"
-            src={logoSrc}
-            alt="KDS Electronics Logo"
-            onError={() => setImgError(true)}
-            sx={{
-              height: variant === 'small' ? 36 : variant === 'large' ? 56 : 44,
-              width: 'auto',
-              objectFit: 'contain',
-              cursor: 'pointer',
-              filter: light ? 'brightness(1.1) contrast(1.1)' : 'none'
-            }}
-          />
-        </motion.div>
+        <Box
+          component="img"
+          src={logoSrc}
+          alt="KDS Electronics Ltd"
+          width={140}
+          height={42}
+          onError={() => setImgError(true)}
+          sx={{
+            height: variant === 'small' ? 32 : variant === 'large' ? 52 : { xs: 34, sm: 42 },
+            width: 'auto',
+            maxWidth: { xs: 112, sm: 160 },
+            display: 'block',
+            objectFit: 'contain',
+            filter: light ? 'brightness(1.1) contrast(1.1)' : 'none'
+          }}
+        />
       ) : (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Box

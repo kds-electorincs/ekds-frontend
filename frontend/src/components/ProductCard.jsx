@@ -171,6 +171,10 @@ const ProductCard = ({ product, viewMode = 'grid', sx = {} }) => {
                   component="img" 
                   src={s3Image} 
                   alt={name} 
+                  width={110}
+                  height={110}
+                  loading="lazy"
+                  decoding="async"
                   className="product-img"
                   onError={() => setImgLoadError(true)}
                   sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', transition: 'transform 0.3s ease' }} 
@@ -315,6 +319,10 @@ const ProductCard = ({ product, viewMode = 'grid', sx = {} }) => {
               component="img"
               image={s3Image}
               alt={name}
+              width={180}
+              height={150}
+              loading="lazy"
+              decoding="async"
               className="img-hover"
               onError={() => setImgLoadError(true)}
               sx={{ maxHeight: 150, maxWidth: '100%', objectFit: 'contain', transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)' }}
@@ -346,8 +354,7 @@ const ProductCard = ({ product, viewMode = 'grid', sx = {} }) => {
               position: 'absolute',
               bottom: 10,
               right: 10,
-              bgcolor: 'rgba(255,255,255,0.95)',
-              backdropFilter: 'blur(4px)',
+              bgcolor: 'rgba(255,255,255,0.96)',
               color: 'primary.main',
               fontWeight: 800,
               fontSize: '0.675rem',

@@ -8,6 +8,7 @@ import { Link as RouterLink, useNavigate, useLocation } from 'react-router-dom';
 import notification from '../utils/notification';
 import { authService, privacyService } from '../services/apiServices';
 import BrandLogo from '../components/common/BrandLogo';
+import { track } from '../lib/analytics';
 import { useAuth } from '../context/AuthContext';
 
 const schema = yup.object({
@@ -101,6 +102,11 @@ const Register = () => {
           console.warn('Marketing consent recording deferred:', mErr?.message);
         }
       }
+
+      track('sign_up', {
+        method: 'password',
+        marketing_consent: Boolean(data.marketingConsent),
+      });
       
       notification.success('Account created! An 8-digit verification code has been emailed to you.');
       const from = location.state?.from || new URLSearchParams(location.search).get('redirect') || '/';

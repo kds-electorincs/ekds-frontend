@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Box, Container, Grid, Typography, Link, Divider, Stack, IconButton, Chip, InputBase, Button
 } from '@mui/material';
@@ -18,16 +18,18 @@ import {
   Gavel as GrievanceIcon
 } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import BrandLogo from './BrandLogo';
 import notification from '../../utils/notification';
 import { privacyService } from '../../services/apiServices';
+import { openCookiePreferences } from '../../lib/consent';
+import { track } from '../../lib/analytics';
+import { getAttributionParams } from '../../lib/utm';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
   const [officerContact, setOfficerContact] = useState(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     privacyService.getContact()
       .then((res) => setOfficerContact(res))
       .catch(() => { });
@@ -48,6 +50,12 @@ const Footer = () => {
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (email) {
+      track('generate_lead', {
+        form_id: 'newsletter_form',
+        form_name: 'Component Insights Newsletter',
+        lead_type: 'newsletter',
+        ...getAttributionParams(),
+      });
       notification.success('Thank you for subscribing to KDS Industrial Insights!');
       setEmail('');
     }
@@ -95,41 +103,42 @@ const Footer = () => {
             onSubmit={handleSubscribe}
             sx={{
               display: 'flex',
-              width: { xs: '100%', md: 'auto' },
-              minWidth: { md: 400 },
+              width: { xs: '100%', md: 420 },
+              maxWidth: '100%',
               gap: 1,
               bgcolor: 'rgba(255,255,255,0.1)',
-              p: 0.8,
-              borderRadius: 3,
-              backdropFilter: 'blur(8px)',
+              p: 0.75,
+              borderRadius: '12px',
               border: '1px solid rgba(255,255,255,0.2)'
             }}
           >
             <InputBase
+              type="email"
+              inputMode="email"
+              autoComplete="email"
               placeholder="Enter your engineer email..."
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              sx={{ ml: 2, flex: 1, color: 'white', fontSize: '0.875rem' }}
+              slotProps={{ input: { 'aria-label': 'Engineer email address for newsletter' } }}
+              sx={{ ml: 1.5, flex: 1, minWidth: 0, color: 'white', fontSize: '1rem' }}
             />
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button
-                type="submit"
-                variant="contained"
-                endIcon={<SendIcon fontSize="small" />}
-                sx={{
-                  bgcolor: '#8FB6D8',
-                  color: '#0F172A',
-                  fontWeight: 900,
-                  px: 3,
-                  py: 1,
-                  borderRadius: 2,
-                  whiteSpace: 'nowrap',
-                  '&:hover': { bgcolor: '#ffffff' }
-                }}
-              >
-                Join
-              </Button>
-            </motion.div>
+            <Button
+              type="submit"
+              variant="contained"
+              endIcon={<SendIcon fontSize="small" />}
+              sx={{
+                bgcolor: '#8FB6D8',
+                color: '#0F172A',
+                fontWeight: 800,
+                px: 2.5,
+                borderRadius: '8px',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                '&:hover': { bgcolor: '#ffffff' }
+              }}
+            >
+              Join
+            </Button>
           </Box>
         </Box>
       </Container>
@@ -434,13 +443,35 @@ const Footer = () => {
         <Divider sx={{ borderColor: 'rgba(255,255,255,0.06)', mb: 2 }} />
 
         {/* 4. Bottom Legal & Copyright Bar */}
-        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
-          <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)' }}>
-            &copy; {new Date().getFullYear()} KDS Electronics Industrial Supply Ltd. All rights reserved. DPDP Act 2023 Compliant.
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, justifyContent: 'space-between', alignItems: 'center', gap: 1.5 }}>
+          <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.6)' }}>
+            &copy; {new Date().getFullYear()} KDS Electronics Industrial Supply Ltd. All rights reserved.
           </Typography>
-          <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.4)' }}>
-            ISO 9001:2015 &amp; ISO 27001 Certified Enterprise Supply Chain
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <Link
+              component="button"
+              type="button"
+              onClick={() => {
+                track('cta_click', { cta_text: 'Manage Cookies', cta_location: 'footer', destination: 'cookie_preferences' });
+                openCookiePreferences();
+              }}
+              sx={{
+                color: '#CFE3F1',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                textDecoration: 'underline',
+                cursor: 'pointer',
+                background: 'none',
+                border: 'none',
+                p: 0,
+              }}
+            >
+              Manage Cookies
+            </Link>
+            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+              ISO 9001:2015 &amp; ISO 27001 Certified
+            </Typography>
+          </Box>
         </Box>
       </Container>
     </Box>

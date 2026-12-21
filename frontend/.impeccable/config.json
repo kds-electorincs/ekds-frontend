@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-20T07:57:51.050Z",
+        "reason": "existing repo font: self-hosted Inter per Phase 2 without changing brand typography"
+      }
+    ]
+  }
+}

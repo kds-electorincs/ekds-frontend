@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Typography, Button, Box, Grid, Paper, Card,
-  Container, Chip, CircularProgress, Stack
+  Container, Chip, Skeleton, Stack
 } from '@mui/material';
 import { 
   ArrowForward as ArrowForwardIcon,
@@ -65,30 +65,19 @@ const Home = () => {
     fetchStoreData();
   }, [currency]);
 
-  if (loading) {
-    return (
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', py: 16 }}>
-        <CircularProgress size={44} color="primary" />
-        <Typography variant="body1" sx={{ mt: 2, fontWeight: 700, color: 'text.primary' }}>
-          Loading E-Commerce Catalog...
-        </Typography>
-      </Box>
-    );
-  }
-
   const trendingProducts = featuredProducts.slice(0, 4);
   const newArrivals = featuredProducts.slice(4, 8);
   const bestSellers = featuredProducts.slice(8, 12);
 
   const sectionVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
+    hidden: { opacity: 0, y: 16 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }
   };
 
   return (
     <Box sx={{ width: '100%', pb: 8 }}>
 
-      {/* 1. FULL-WIDTH HERO SLIDER */}
+      {/* 1. FULL-WIDTH HERO SLIDER (Renders immediately for instant LCP) */}
       <HeroSlider />
 
       <Container maxWidth="lg">
@@ -101,21 +90,29 @@ const Home = () => {
           viewport={{ once: true, margin: '-50px' }}
         >
           <Box sx={{ mb: 8 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 3 }}>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 1.5, mb: 3 }}>
               <Box>
-                <Typography variant="caption" sx={{ fontWeight: 800, color: '#5F86A6', textTransform: 'uppercase', letterSpacing: '0.12em' }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, color: 'var(--color-primary-400)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>
                   COLLECTIONS
                 </Typography>
-                <Typography variant="h4" sx={{ fontWeight: 900, color: 'primary.main', letterSpacing: '-0.02em' }}>
+                <Typography variant="h2" sx={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'primary.main', letterSpacing: '-0.02em' }}>
                   Featured Categories
                 </Typography>
               </Box>
-              <Button component={RouterLink} to="/products" endIcon={<ArrowForwardIcon />} sx={{ fontWeight: 800 }}>
+              <Button component={RouterLink} to="/products" endIcon={<ArrowForwardIcon />} sx={{ fontWeight: 700, whiteSpace: 'nowrap', px: 1.5 }}>
                 Browse All Categories
               </Button>
             </Box>
 
-            {categories.length > 0 ? (
+            {loading ? (
+              <Grid container spacing={3}>
+                {[0, 1, 2, 3].map((idx) => (
+                  <Grid size={{ xs: 12, sm: 6, md: 3 }} key={idx}>
+                    <Skeleton variant="rounded" height={172} sx={{ borderRadius: 3 }} />
+                  </Grid>
+                ))}
+              </Grid>
+            ) : categories.length > 0 ? (
               <Grid container spacing={3}>
                 {categories.map((cat, index) => {
                   const catName = cat.name || cat.title || `Category ${index + 1}`;
@@ -379,26 +376,27 @@ const Home = () => {
             <Grid container spacing={2} justifyContent="center">
               {['TEXAS INSTRUMENTS', 'STMICROELECTRONICS', 'ANALOG DEVICES', 'MURATA', 'KEMET', 'BOURNS', 'MOLEX', 'SCHNEIDER'].map((brand, i) => (
                 <Grid size={{ xs: 6, sm: 4, md: 3 }} key={i}>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Paper
-                      onClick={() => navigate(`/products?search=${brand}`)}
-                      sx={{
-                        p: 2,
-                        textAlign: 'center',
-                        fontWeight: 900,
-                        color: 'primary.main',
-                        border: '1px solid #D6E4EE',
-                        borderRadius: 2,
-                        cursor: 'pointer',
-                        bgcolor: '#ffffff',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
-                        transition: 'all 0.2s ease',
-                        '&:hover': { bgcolor: '#243A5E', color: 'white', borderColor: '#243A5E' }
-                      }}
-                    >
-                      {brand}
-                    </Paper>
-                  </motion.div>
+                  <Button
+                    component={RouterLink}
+                    to={`/products?search=${encodeURIComponent(brand)}`}
+                    fullWidth
+                    variant="outlined"
+                    sx={{
+                      p: 2,
+                      minHeight: 56,
+                      textAlign: 'center',
+                      fontWeight: 800,
+                      fontSize: '0.8125rem',
+                      color: 'primary.main',
+                      borderColor: 'var(--border-subtle)',
+                      borderRadius: '10px',
+                      bgcolor: '#ffffff',
+                      boxShadow: 'var(--shadow-sm)',
+                      '&:hover': { bgcolor: 'primary.main', color: '#ffffff', borderColor: 'primary.main' }
+                    }}
+                  >
+                    {brand}
+                  </Button>
                 </Grid>
               ))}
             </Grid>

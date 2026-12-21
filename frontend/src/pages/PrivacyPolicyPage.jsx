@@ -134,6 +134,15 @@ const PrivacyPolicy = () => {
             Financial transactions, GST tax invoices, and payment records are retained for statutory legal periods required under Indian GST tax law. Profile data is anonymized or purged upon request completion.
           </Typography>
 
+          {/* Section 5: Cookie & Analytics Consent */}
+          <Typography variant="h6" fontWeight={700} gutterBottom sx={{ mt: 4 }}>
+            5. Cookies &amp; Analytics Consent
+          </Typography>
+          <Typography variant="body1" paragraph color="text.secondary">
+            Essential cookies are used for authentication, cart state, and security. Optional analytics and marketing cookies (Google Analytics 4 via Google Tag Manager with Consent Mode v2) are disabled by default until you explicitly opt in via the cookie preferences banner or the &ldquo;Manage Cookies&rdquo; link in the footer.
+          </Typography>
+          {/* TODO(legal): Have legal counsel review and finalize cookie category table, retention durations, and third-party subprocessor disclosures for DPDP Act 2023 / GDPR. */}
+
           <Divider sx={{ my: 4 }} />
 
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>

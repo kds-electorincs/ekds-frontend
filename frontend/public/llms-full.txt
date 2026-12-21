@@ -1,0 +1,29 @@
+# KDS Electronics Ltd
+
+> Authorized industrial distributor of electronic components, semiconductors, passives, and electromechanical parts serving OEMs and engineers in India and worldwide.
+
+## Core Pages
+- [Home](https://kdselectronics.com/): Overview of electronic component supply, BOM quoting, and ISO 9001:2015 traceable sourcing.
+- [Product Catalog](https://kdselectronics.com/products): Searchable catalog of capacitors, microcontrollers, semiconductors, and industrial spares.
+- [About Us](https://kdselectronics.com/about): Company background, quality assurance, and global supply chain capabilities.
+- [Contact & BOM Quotes](https://kdselectronics.com/contact): Sales desk, Rajkot India headquarters, and bulk OEM quotation FAQs.
+- [Privacy Policy](https://kdselectronics.com/privacy-policy): DPDP Act 2023 privacy notice and cookie consent terms.
+
+## Contact
+- Legal Name: K&DS Electronic Limited
+- Location: MM Enterprise, 7-Maninagar Main Rd, near Ashok Garden, Mavadi Plot, Rajkot, Gujarat 360004, IN
+- Email: Prakash@kdselectronics.com
+- Phone: +91 99258 01333
+
+## Frequently Asked Questions
+### How do I place a bulk B2B or OEM component order?
+You can upload your bill of materials (BOM) on our Quotations page, or submit a request directly via our contact form. Our procurement team generates volume pricing within 24 business hours.
+
+### Are all electronic components factory-certified and traceable?
+Every component shipped by KDS Electronics includes manufacturer lot traceability documentation and anti-counterfeit screening adhering to ISO 9001:2015 processes.
+
+### What are your cut-off times for same-day dispatch?
+In-stock orders confirmed before 17:00 IST Monday through Friday ship out the same day via priority courier partners.
+
+### Can I request product samples before placing a large production order?
+Yes. Contact our sales team with your project requirements and component part numbers to request sample quantities for prototyping.

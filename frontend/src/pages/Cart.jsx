@@ -18,6 +18,7 @@ import {
   DeleteSweep as ClearIcon,
 } from '@mui/icons-material';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import EmptyState from '../components/common/EmptyState';
 import notification from '../utils/notification';

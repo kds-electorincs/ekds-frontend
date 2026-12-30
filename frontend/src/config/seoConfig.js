@@ -44,7 +44,7 @@ export const CONTACT_FAQS = [
 
 export const ROUTE_SEO = {
   '/': {
-    title: 'Electronic Components & B2B Spares | KDS Electronics Ltd',
+    title: 'KDS Electronics Ltd',
     description:
       'Source factory-traceable semiconductors, passives, and industrial spares in India and worldwide. Request fast BOM quotes or order online.',
     indexable: true,

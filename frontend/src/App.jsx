@@ -73,7 +73,13 @@ const ProtectedAdminRoute = ({ children }) => {
     return <Navigate to="/login" replace />;
   }
   
-  const isAdmin = user.isSuperAdmin || user.isSystemAdmin || user.isAdmin || user.role === 'ADMIN' || user.role === 'SUPER_ADMIN' || user.role === 'SYSTEM_ADMIN' || Object.values(ROLES).includes(user.role);
+  const isAdmin =
+    user.isSuperAdmin ||
+    user.isSystemAdmin ||
+    user.isAdmin ||
+    user.role === ROLES.ADMIN ||
+    user.role === ROLES.SUPER_ADMIN ||
+    user.role === ROLES.SYSTEM_ADMIN;
   
   if (!isAdmin) {
     return <Navigate to="/" replace />;
